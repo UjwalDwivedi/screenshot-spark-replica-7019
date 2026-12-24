@@ -137,10 +137,10 @@ export default function MapCanvas({ fields, state, canals, classes, stages, boun
 
   const bands = useMemo(() => {
     if (!canals) return undefined;
-    return [5, 3, 1].map((km, i) => ({
-      id: ["far", "mid", "near"][i] ?? "near",
-      data: buffer(canals, km, { units: "kilometers", steps: 16 }),
-    }));
+    return [5, 3, 1].flatMap((km, i) => {
+      const data = buffer(canals, km, { units: "kilometers", steps: 16 });
+      return data ? [{ id: ["far", "mid", "near"][i] ?? "near", zone: ZONES[2 - i], data }] : [];
+    });
   }, [canals]);
 
   // ----- feature-state -----
@@ -298,18 +298,18 @@ export default function MapCanvas({ fields, state, canals, classes, stages, boun
         style={{ width: "100%", height: "100%" }}
       >
         {bands && showCanal
-          ? bands.map((b, i) => (
+          ? bands.map((b) => (
               <Source key={b.id} id={`band-${b.id}`} type="geojson" data={b.data}>
                 <Layer
                   id={`band-${b.id}-fill`}
                   type="fill"
-                  paint={{ "fill-color": ZONES[2 - i]?.color ?? "#0f766e", "fill-opacity": onDark ? 0.13 : 0.09 }}
+                  paint={{ "fill-color": b.zone?.color ?? "#0f766e", "fill-opacity": onDark ? 0.13 : 0.09 }}
                 />
                 <Layer
                   id={`band-${b.id}-line`}
                   type="line"
                   paint={{
-                    "line-color": ZONES[2 - i]?.color ?? "#0f766e",
+                    "line-color": b.zone?.color ?? "#0f766e",
                     "line-width": 1,
                     "line-dasharray": [3, 3],
                     "line-opacity": 0.7,

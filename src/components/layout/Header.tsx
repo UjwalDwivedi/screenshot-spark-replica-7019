@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Activity, BookOpen, Database, LayoutDashboard, Map as MapIcon, Menu, Moon, Sun } from "lucide-react";
+import { Database, Map as MapIcon, Menu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,11 +12,9 @@ import { useTheme } from "@/hooks/use-theme";
 import { USING_MOCK } from "@/lib/api";
 import { LogoMark } from "./Logo";
 
+// Add the command area, methodology and pipeline status links here once those pages exist.
 const NAV = [
   { to: "/", label: "Map", icon: MapIcon },
-  { to: "/command-area", label: "Command area", icon: LayoutDashboard },
-  { to: "/methodology", label: "Methodology", icon: BookOpen },
-  { to: "/status", label: "Pipeline status", icon: Activity },
 ] as const;
 
 export function Header() {
